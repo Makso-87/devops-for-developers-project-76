@@ -1,0 +1,8 @@
+ roles:
+    - name: geerlingguy.pip
+      become: true
+      tags: setup
+
+    - name: geerlingguy.docker
+      become: true
+      tags: setup

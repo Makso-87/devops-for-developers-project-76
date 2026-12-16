@@ -1,0 +1,33 @@
+- hosts: all
+
+  tasks:
+    - name: Создание папки приложения
+      ansible.builtin.file:
+        path: "{{ project_directory }}"
+        state: directory
+        owner: "{{ active_user }}"
+      become: true
+      tags: deploy
+
+    - name: Копирование файлов
+      ansible.builtin.template:
+        src: "{{ item }}"
+        dest: "{{ project_directory }}/{{ item }}"
+      loop: "{{ project_files }}"
+      become: true
+      tags: deploy
+
+    - name: Создание файла .env
+      ansible.builtin.template:
+        src: ./.env.example.j2
+        dest: "{{ project_directory }}/.env"
+        mode: "0644"
+      become: true
+      tags: deploy
+
+    - name: Запуск проекта
+      ansible.builtin.shell:
+        chdir: "{{ project_directory }}/"
+        cmd: make run
+      become: true
+      tags: deploy

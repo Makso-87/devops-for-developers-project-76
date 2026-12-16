@@ -1,0 +1,11 @@
+active_user: makso
+redmine_port: 3000
+redmine_version: 7
+pip_install_packages: docker
+project_files: [ 'compose.yml', 'Makefile' ]
+project_directory: /srv/project
+
+database_name: db
+database_username: postgres
+database_password: password
+redmine_secret_key_base: supersecretkey

@@ -7,9 +7,21 @@
 Учебный проект Хекслета: https://ru.hexlet.io/programs/devops-for-developers
 Как это должно работать: https://asciinema.org/a/v4evn7XjCdou7Yh71IG0ljb0W
 
+## Развёрнутое приложение
+https://maksodas.ru/
+
 ## Стек
 
-- Инструменты
+- Docker
+- Ansible
+- Make
+
+## Требования к системе
+
+Необходимы установленные программы:
+- Docker с Compose версии 2 и выше
+- Ansible версии 2 и выше
+- Make версии 4 и выше
 
 ## Установка
 
@@ -18,6 +30,21 @@
 ```bash
 git clone https://github.com/Makso-87/devops-for-developers-project-76.git
 cd devops-for-developers-project-76
+```
+
+## Команды
+
+#### Установка на серверах компонентов, необходимых для запуска приложения  
+```bash
+make setup
+```
+#### Развертывание и запуск приложения на серверах
+```bash
+make deploy
+```
+#### Запуск приложения локально
+```bash
+make run
 ```
 
 ## Использование

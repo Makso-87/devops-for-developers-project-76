@@ -1,0 +1,13 @@
+active_user: makso
+redmine_port: 3000
+redmine_version: 7
+pip_install_packages: docker
+project_files: [ 'compose.yml', 'Makefile' ]
+project_directory: /srv/project
+app_release: release-2
+app_url: https://maksodas.ru
+
+database_port: 6432
+database_name: project_db
+database_host: rc1d-8v470amela7kru5e.mdb.yandexcloud.net
+database_username: makso

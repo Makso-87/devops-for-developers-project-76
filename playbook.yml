@@ -26,8 +26,25 @@
       tags: deploy
 
     - name: Запуск проекта
-      ansible.builtin.shell:
-        chdir: "{{ project_directory }}/"
-        cmd: make run
+      community.docker.docker_compose_v2:
+        project_src: "{{ project_directory }}"
+        files:
+          - compose.yml
+        state: present
       become: true
+      tags: deploy
+
+    - name: Получить информацию о контейнере
+      community.docker.docker_container_info:
+        name: project-redmine-1
+      register: redmine_container_info
+      tags: deploy
+
+    - name: Проверить версию приложения
+      ansible.builtin.assert:
+        that:
+          - >-
+            redmine_container_info.container.Config.Labels.appRelease == app_release
+        fail_msg: "Версия запущенного контейнера не совпадает с ожидаемой"
+        success_msg: "Версия приложения соответствует ожидаемой"
       tags: deploy

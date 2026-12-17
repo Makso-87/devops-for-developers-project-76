@@ -1,5 +1,18 @@
 - hosts: all
 
+  roles:
+    - role: geerlingguy.pip
+      become: true
+      tags: setup
+
+    - role: geerlingguy.docker
+      become: true
+      tags: setup
+
+    - role: datadog.dd.agent
+      become: true
+      tags: setup
+
   tasks:
     - name: Создание папки приложения
       ansible.builtin.file:

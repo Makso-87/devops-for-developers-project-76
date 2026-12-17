@@ -1,13 +1,14 @@
+ANSIBLE_ARGS ?=
 APP_URL ?=
 
 prepare:
-	ansible-playbook playbook.yml -i inventory.ini -t setup
+	ansible-playbook playbook.yml -i inventory.ini --vault-password-file .vault-password -t setup $(ANSIBLE_ARGS)
 
 deploy:
-	ansible-playbook playbook.yml -i inventory.ini --vault-password-file .vault-password -t deploy
+	ansible-playbook playbook.yml -i inventory.ini --vault-password-file .vault-password -t deploy $(ANSIBLE_ARGS)
 
 run:
-	docker compose up -d
+	docker compose up -d $(ANSIBLE_ARGS)
 
 edit-vault:
 	ansible-vault edit group_vars/webservers/vault.yml

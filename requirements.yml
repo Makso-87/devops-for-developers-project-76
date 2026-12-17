@@ -1,8 +1,7 @@
- roles:
-    - name: geerlingguy.pip
-      become: true
-      tags: setup
+roles:
+  - name: geerlingguy.pip
+  - name: geerlingguy.docker
 
-    - name: geerlingguy.docker
-      become: true
-      tags: setup
+collections:
+  - name: community.docker
+  - name: datadog.dd

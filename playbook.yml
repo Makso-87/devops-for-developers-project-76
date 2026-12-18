@@ -62,6 +62,13 @@
 #          success_msg: "Порты балансера и приложения совпадают"
 
   tasks:
+    - name: Добавление пользователя
+      ansible.builtin.user:
+        name: "{{ active_user }}"
+        group:
+      become: true
+      tags: setup
+
     - name: Создание папки приложения
       ansible.builtin.file:
         path: "{{ project_directory }}"

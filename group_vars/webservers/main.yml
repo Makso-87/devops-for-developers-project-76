@@ -17,6 +17,7 @@ database_username: makso
 
 # Переменные для установки datadog
 datadog_site: datadoghq.com
+datadog_monitor_id: 355609569
 datadog_apm_instrumentation_enabled: host
 datadog_ssi_script_dir: /opt/datadog-ssi
 datadog_agent_major_version: 7

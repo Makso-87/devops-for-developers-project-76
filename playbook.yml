@@ -17,40 +17,41 @@
       when: "'webservers' in group_names"
       tags: setup
 
-  pre_tasks:
-  - name: Проверка конфигурации перед деплоем
-    tags:
-      - deploy
-    any_errors_fatal: true
-
-    block:
-      - name: Получение списка группы бэкендов
-        ansible.builtin.command:
-          argv:
-            - yc
-            - alb
-            - backend-group
-            - list
-            - --format
-            - json
-        register: backend_group_list
-        delegate_to: localhost
-        become: false
-        run_once: true
-        changed_when: false
-
-      - name: Получение порта балансировщика
-        ansible.builtin.set_fact:
-          load_balancer_backend_port: >-
-            {{ ((backend_group_list.stdout | from_json)[0].http.backends[0].port | int) }}
-
-      - name: Проверить соответствие портов балансера и приложения
-        ansible.builtin.assert:
-          that:
-            - (redmine_port | int) == (load_balancer_backend_port | int)
-
-          fail_msg: "Порт приложения {{ redmine_port }} не совпадает с портом балансера {{ load_balancer_backend_port }}"
-          success_msg: "Порты балансера и приложения совпадают"
+# Проверка перед выполнением деплоя. Это на будущее, так как CI автопроверки Hexlet не устанавливает CLI Yandex Cloud
+#  pre_tasks:
+#  - name: Проверка конфигурации перед деплоем
+#    tags:
+#      - deploy
+#    any_errors_fatal: true
+#
+#    block:
+#      - name: Получение списка группы бэкендов
+#        ansible.builtin.command:
+#          argv:
+#            - yc
+#            - alb
+#            - backend-group
+#            - list
+#            - --format
+#            - json
+#        register: backend_group_list
+#        delegate_to: localhost
+#        become: false
+#        run_once: true
+#        changed_when: false
+#
+#      - name: Получение порта балансировщика
+#        ansible.builtin.set_fact:
+#          load_balancer_backend_port: >-
+#            {{ ((backend_group_list.stdout | from_json)[0].http.backends[0].port | int) }}
+#
+#      - name: Проверить соответствие портов балансера и приложения
+#        ansible.builtin.assert:
+#          that:
+#            - (redmine_port | int) == (load_balancer_backend_port | int)
+#
+#          fail_msg: "Порт приложения {{ redmine_port }} не совпадает с портом балансера {{ load_balancer_backend_port }}"
+#          success_msg: "Порты балансера и приложения совпадают"
 
   tasks:
     - name: Создание папки приложения
@@ -100,3 +101,19 @@
         fail_msg: "Версия запущенного контейнера не совпадает с ожидаемой"
         success_msg: "Версия приложения соответствует ожидаемой"
       tags: deploy
+
+  post_tasks:
+  - name: Проверка доступности приложения
+    ansible.builtin.uri:
+      url: "{{ app_url }}/login"
+      method: GET
+      status_code: 200
+      timeout: 10
+    delegate_to: localhost
+    become: false
+    run_once: true
+    register: app_check_result
+    until: app_check_result.status == 200
+    retries: 10
+    delay: 5
+    tags: deploy

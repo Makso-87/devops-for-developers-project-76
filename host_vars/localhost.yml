@@ -13,3 +13,4 @@ database_port: 6432
 database_name: project_db
 database_host: rc1d-8v470amela7kru5e.mdb.yandexcloud.net
 database_username: makso
+database_password: test_password

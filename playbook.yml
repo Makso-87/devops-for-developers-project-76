@@ -17,8 +17,16 @@
       when: "'webservers' in group_names"
       tags: setup
 
+  pre_tasks:
+    - name: Обновление кеша APT
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      become: true
+      when: ansible_facts.os_family == "Debian"
+      tags: setup
+
 # Проверка перед выполнением деплоя. Это на будущее, так как CI автопроверки Hexlet не устанавливает CLI Yandex Cloud
-#  pre_tasks:
 #  - name: Проверка конфигурации перед деплоем
 #    tags:
 #      - deploy

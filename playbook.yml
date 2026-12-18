@@ -65,7 +65,6 @@
     - name: Добавление пользователя
       ansible.builtin.user:
         name: "{{ active_user }}"
-        group:
       become: true
       tags: setup
 

@@ -1,14 +1,3 @@
-# Переменные для запуска приложения
-active_user: makso
-redmine_port: 3000
-redmine_version: 7
-pip_install_packages: [docker]
-project_files: [ 'compose.yml', 'Makefile' ]
-project_directory: /srv/project
-app_release: release-3
-app_url: https://maksodas.ru
-
-
 # Переменные для базы данных
 database_port: 6432
 database_name: project_db

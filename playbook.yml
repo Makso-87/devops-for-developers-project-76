@@ -1,16 +1,20 @@
 - hosts: all
 
   roles:
-    - role: geerlingguy.pip
+    - name: Установка менеджера пактов pip
+      role: geerlingguy.pip
       become: true
       tags: setup
 
-    - role: geerlingguy.docker
+    - name: Установка Docker
+      role: geerlingguy.docker
       become: true
       tags: setup
 
-    - role: datadog.dd.agent
+    - name: Установка Datadog agent (сервис мониторинга)
+      role: datadog.dd.agent
       become: true
+      when: "'webservers' in group_names"
       tags: setup
 
   pre_tasks:

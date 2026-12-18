@@ -16,3 +16,7 @@ edit-vault:
 check:
 	@test -n "$(APP_URL)" || { echo "Ошибка: укажи APP_URL, например make check APP_URL=https://example.com"; exit 2; }
 	bash scripts/check-release.sh "$(APP_URL)"
+
+install-deps:
+	- ansible-galaxy role install -r requirements.yml
+	- ansible-galaxy collection install -r requirements.yml

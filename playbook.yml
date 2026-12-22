@@ -1,4 +1,5 @@
-- hosts: all
+- name: Установка основных инструментов
+  hosts: all
 
   roles:
     - name: Установка менеджера пактов pip
@@ -11,12 +12,6 @@
       become: true
       tags: setup
 
-    - name: Установка Datadog agent (сервис мониторинга)
-      role: datadog.dd.agent
-      become: true
-      when: "'webservers' in group_names"
-      tags: setup
-
   pre_tasks:
     - name: Обновление кеша APT
       ansible.builtin.apt:
@@ -24,6 +19,15 @@
         cache_valid_time: 3600
       become: true
       when: ansible_facts.os_family == "Debian"
+      tags: setup
+
+- name: Установка агента мониторинга
+  hosts: webservers
+
+  roles:
+    - name: Установка Datadog agent (сервис мониторинга)
+      role: datadog.dd.agent
+      become: true
       tags: setup
 
 # Проверка перед выполнением деплоя. Это на будущее, так как CI автопроверки Hexlet не устанавливает CLI Yandex Cloud
@@ -60,6 +64,8 @@
 #
 #          fail_msg: "Порт приложения {{ redmine_port }} не совпадает с портом балансера {{ load_balancer_backend_port }}"
 #          success_msg: "Порты балансера и приложения совпадают"
+- name: Выполнение основных задач
+  hosts: all
 
   tasks:
     - name: Добавление пользователя
@@ -86,7 +92,7 @@
 
     - name: Создание файла .env
       ansible.builtin.template:
-        src: ./.env.example.j2
+        src: ./templates/.env.example.j2
         dest: "{{ project_directory }}/.env"
         mode: "0644"
       become: true
